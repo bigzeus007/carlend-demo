@@ -41,11 +41,11 @@ else:
 
 
 # Clé secrète Django (ne jamais laisser en dur en production)
-SECRET_KEY = env('DJANGO_SECRET_KEY', default="default-unsafe-secret-key")
+SECRET_KEY = env("DJANGO_SECRET_KEY")
 
 # Mode Debug (désactivé par défaut en production)
 # DEBUG = env.bool("DEBUG", default=False)
-DEBUG = True
+DEBUG = ENVIRONMENT == "local" and env.bool("DEBUG", default=False)
 
 # Hôtes autorisés (Railway + localhost)
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["web-production-f848.up.railway.app", "127.0.0.1", "localhost"])
